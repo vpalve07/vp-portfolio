@@ -1,0 +1,109 @@
+.section {
+  padding: 5rem 1.5rem;
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: var(--header-h);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.title.inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transform-origin: top center;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.grid.inview {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--transition);
+}
+
+.grid.inview .card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.grid.inview .card:nth-child(1) {
+  transition-delay: 0.03s;
+}
+
+.grid.inview .card:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.card:hover {
+  border-color: rgba(0, 212, 170, 0.2);
+}
+
+.degree {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3.5rem 1rem;
+  }
+}

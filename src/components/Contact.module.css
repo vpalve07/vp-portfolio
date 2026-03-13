@@ -1,0 +1,122 @@
+.section {
+  padding: 5rem 1.5rem;
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: var(--header-h);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.title.inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.content {
+  max-width: 560px;
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  transform-origin: top left;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.content.inview {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.intro {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--transition),
+    color var(--transition);
+  will-change: transform;
+}
+
+.content.inview .link {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.content.inview .link:nth-child(1) {
+  transition-delay: 0.03s;
+}
+
+.content.inview .link:nth-child(2) {
+  transition-delay: 0.09s;
+}
+
+.content.inview .link:nth-child(3) {
+  transition-delay: 0.15s;
+}
+
+.content.inview .link:nth-child(4) {
+  transition-delay: 0.21s;
+}
+
+.link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  width: 2rem;
+  text-align: center;
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3.5rem 1rem;
+  }
+}
